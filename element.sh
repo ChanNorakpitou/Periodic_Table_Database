@@ -6,3 +6,10 @@ then
   echo "Please provide an element as an argument."
   exit
 fi
+
+if [[ $1 =~ ^[0-9]+$ ]]
+then
+  CONDITION="e.atomic_number = $1"
+else
+  CONDITION="e.symbol = '$1' OR e.name = '$1'"
+fi
