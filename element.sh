@@ -13,3 +13,9 @@ then
 else
   CONDITION="e.symbol = '$1' OR e.name = '$1'"
 fi
+
+RESULT=$($PSQL "SELECT e.atomic_number, e.name, e.symbol, t.type, p.atomic_mass, p.melting_point_celsius, p.boiling_point_celsius
+FROM elements e
+JOIN properties p ON e.atomic_number = p.atomic_number
+JOIN types t ON p.type_id = t.type_id
+WHERE $CONDITION")
